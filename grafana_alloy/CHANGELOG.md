@@ -1,5 +1,9 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 0.4.1
+
+- Bump Grafana Alloy from v1.20.1 to v1.22.0.
+
 ## 0.4.0
 
 - Bump Grafana Alloy from v1.17.1 to v1.20.1. The OTLP receiver now closes idle HTTP connections after a minute, as upstream OpenTelemetry does; Alloy v1.18.0 changed that default from no timeout.
