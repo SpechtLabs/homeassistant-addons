@@ -1,5 +1,9 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 0.3.4
+
+- Move to the Alpine 3.24 base image.
+
 ## 0.3.3
 
 - Move to the Alpine 3.23 base image.
