@@ -1,5 +1,9 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 0.4.3
+
+- Bump Grafana Alloy from v1.22.1 to v1.23.0.
+
 ## 0.4.2
 
 - Bump Grafana Alloy from v1.22.0 to v1.22.1.
