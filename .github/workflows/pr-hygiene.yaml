@@ -9,9 +9,12 @@ name: Pull Request Hygiene
 # sigil runs a second job here that parses the squash commit with
 # release-please's parser. Nothing in this repository releases with
 # release-please, so there is nothing for that check to protect.
-
+#
+# It runs on pull_request, because GitHub refuses to start this workflow on
+# pull_request_target. A pull request from a fork gets a read-only token there,
+# so its title is still checked, but the comment and the labels are left out.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, edited, synchronize]
 
 jobs:
@@ -31,7 +34,7 @@ jobs:
       # When the previous step fails the job would stop; always() lets it post
       # the error message as a comment.
       - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
-        if: always() && (steps.lint_pr_title.outputs.error_message != null)
+        if: always() && !github.event.pull_request.head.repo.fork && (steps.lint_pr_title.outputs.error_message != null)
         with:
           header: pr-title-lint-error
           message: |
@@ -49,13 +52,14 @@ jobs:
 
       # Delete the previous comment once the title is fixed.
       - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
-        if: ${{ steps.lint_pr_title.outputs.error_message == null }}
+        if: ${{ !github.event.pull_request.head.repo.fork && steps.lint_pr_title.outputs.error_message == null }}
         with:
           header: pr-title-lint-error
           delete: true
 
   labeler:
     name: Label PR
+    if: ${{ !github.event.pull_request.head.repo.fork }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
