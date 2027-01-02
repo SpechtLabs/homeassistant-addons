@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up mise
-        uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           version: ${{ env.MISE_VERSION }}
           install_args: ${{ env.MISE_TOOLS }}
@@ -74,7 +74,7 @@ jobs:
 
       - name: Find add-on directories
         id: addons
-        uses: home-assistant/actions/helpers/find-addons@edeabbe599813c3fe3fedaca2291cb63968e4311 # master
+        uses: home-assistant/actions/helpers/find-addons@b379f2a9b424a9f96f6a40905d6c60cf5dae277b # master
 
   addon:
     name: Lint add-on ${{ matrix.path }}
